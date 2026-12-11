@@ -3,7 +3,7 @@ using UnityEngine;
 public class GroundCheck : MonoBehaviour
 {
     public bool isGrounded;
-    public bool jumped;
+    //public bool jumped;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -23,7 +23,7 @@ public class GroundCheck : MonoBehaviour
         {
             Debug.Log("grounded");
             isGrounded = true;
-            jumped = false;
+            //jumped = false;
         }
     }
 
