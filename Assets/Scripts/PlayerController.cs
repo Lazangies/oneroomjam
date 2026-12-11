@@ -8,9 +8,11 @@ public class PlayerController : MonoBehaviour
     private InputAction moveAction;
     private InputAction jumpAction;
     [SerializeField] private GroundCheck groundCheck;
+    [SerializeField] private GameObject walkSprite;
+    [SerializeField] private GameObject flySprite;
     
-     private bool isGrounded = true;
-     private bool jumped = false;
+    private bool isGrounded = true;
+    private bool jumped = false;
     
     public float jumpForce = 5f;
     public float moveForce = 5f;
@@ -37,10 +39,14 @@ public class PlayerController : MonoBehaviour
         if (isGrounded)
         {
             maxSpeed = groundedMaxSpeed;
+            flySprite.SetActive(false);
+            walkSprite.SetActive(true);
         }
         else
         {
             maxSpeed = airMaxSpeed;
+            walkSprite.SetActive(false);
+            flySprite.SetActive(true);
         }
         
         if(jumpAction.IsPressed() & isGrounded & !jumped)
@@ -51,8 +57,15 @@ public class PlayerController : MonoBehaviour
             rb.AddForce(Vector2.up * jumpForce, ForceMode2D.Impulse);
         }
         GroundCheck();
-        
-        
+
+        if (moveValue.x > 0)
+        {
+            transform.localScale = new Vector3(-1, 1, 1);
+        }
+        else if (moveValue.x < 0)
+        {
+            transform.localScale = new Vector3(1, 1, 1);
+        }
         
     }
 
