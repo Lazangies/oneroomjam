@@ -134,8 +134,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c1dada591c267dd4b9aa69898f0a07cb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GunkShot
-  shotSpeed: 50
-  maxSpeed: 20
+  shotSpeed: 30
+  maxSpeed: 100
   lifetime: 1
   turnSpeed: 720
   minSpeed: 0.1

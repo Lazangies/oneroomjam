@@ -14,12 +14,15 @@ public class GunkShot : MonoBehaviour
     {
         rb = GetComponent<Rigidbody2D>();
         Invoke("Delete", lifetime);
+        rb.AddForce(transform.right * shotSpeed, ForceMode2D.Impulse);
     }
 
     // Update is called once per frame
     void FixedUpdate()
     {
-        rb.linearVelocity = shotSpeed * transform.right;
+        //rb.linearVelocity = shotSpeed * transform.right;
+        
+        
 
         Vector2 vel = rb.linearVelocity;
         rb.linearVelocity = Vector3.ClampMagnitude(rb.linearVelocity, maxSpeed);
