@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 public class GunkShot : MonoBehaviour
@@ -39,4 +40,5 @@ public class GunkShot : MonoBehaviour
     {
         Destroy(gameObject);
     }
+    
 }

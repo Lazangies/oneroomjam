@@ -11,26 +11,30 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private GroundCheck groundCheck;
     [SerializeField] private GameObject walkSprite;
     [SerializeField] private GameObject flySprite;
+    [SerializeField]private GameObject spriteHolder;
 
     public Vector2 moveValue;
     
     private bool isGrounded = true;
+    public bool isDead = false;
     //private bool jumped = false;
 
     public Transform shootPoint;
     [SerializeField] GameObject bulletPrefab;
     
     public float jumpForce = 5f;
-    public float moveForce = 20f;
+    public float moveForce = 50f;
     public float maxSpeed = 20f;
     public float groundedMaxSpeed = 5f;
     public float airMaxSpeed = 20f;
     
+    public GameObject lastCheckpoint;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         rb = GetComponent<Rigidbody2D>();
         groundCheck = FindAnyObjectByType<GroundCheck>();
+        spriteHolder =  transform.GetChild(1).gameObject;
         moveAction = InputSystem.actions.FindAction("Move");
         //jumpAction = InputSystem.actions.FindAction("Jump");
         shootAction = InputSystem.actions.FindAction("Attack");
@@ -92,10 +96,34 @@ public class PlayerController : MonoBehaviour
     {
         if (shootAction.WasPressedThisFrame())
         {
-            Debug.Log("shoot shot");
-
             Instantiate(bulletPrefab, shootPoint.position, shootPoint.rotation);
         }
         
+    }
+
+    public void KillPlayer()
+    {
+        isDead = true;
+        shootAction.Disable();
+        moveAction.Disable();
+        spriteHolder.transform.localScale = new Vector3(spriteHolder.transform.localScale.x, -1, 1);
+        Invoke(nameof(Respawn), 2f);
+    }
+    
+    void Respawn()
+    {
+        rb.linearVelocity = Vector2.zero;
+        rb.angularVelocity = 0;
+        transform.position = lastCheckpoint.transform.position;
+        spriteHolder.transform.localScale = new Vector3(spriteHolder.transform.localScale.x, 1, 1);
+        isDead = false;
+        moveAction.Enable();
+        shootAction.Enable();
+        
+    }
+
+    public void NewCheckpoint(GameObject checkpoint)
+    {
+        lastCheckpoint = checkpoint;
     }
 }

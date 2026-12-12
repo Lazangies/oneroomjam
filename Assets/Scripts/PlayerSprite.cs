@@ -3,7 +3,6 @@ using UnityEngine;
 public class PlayerSprite : MonoBehaviour
 {
     private PlayerController controller;
-    private Vector2 moveValue;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -14,14 +13,15 @@ public class PlayerSprite : MonoBehaviour
     void Update()
     {
         
-        moveValue = controller.moveValue;
+        Vector2 moveValue = controller.moveValue;
+        bool isDead = controller.isDead;
         
-        if (moveValue.x > 0)
+        if (moveValue.x > 0 && !isDead)
         {
             transform.localScale = new Vector3(1, 1, 1);
             transform.localPosition = new Vector3(-0.4f, 0, 0);
         }
-        else if (moveValue.x < 0)
+        else if (moveValue.x < 0 && !isDead)
         {
             transform.localScale = new Vector3(-1, 1, 1);
             transform.localPosition = new Vector3(0.4f, 0, 0);
