@@ -10,12 +10,17 @@ public class GunkShot : MonoBehaviour
     
     public float turnSpeed = 720f;
     public float minSpeed = 0.1f;
+    public AudioClip clip;
+    private SFXPlayer sfxPlayer;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        sfxPlayer = GetComponent<SFXPlayer>();
         rb = GetComponent<Rigidbody2D>();
         Invoke("Delete", lifetime);
         rb.AddForce(transform.right * shotSpeed, ForceMode2D.Impulse);
+        Debug.unityLogger.Log(clip.name);
+        sfxPlayer.PlaySound(clip);
     }
 
     // Update is called once per frame

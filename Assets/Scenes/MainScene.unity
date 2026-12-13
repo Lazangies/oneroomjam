@@ -9260,7 +9260,7 @@ GameObject:
   - component: {fileID: 785582297}
   - component: {fileID: 785582301}
   - component: {fileID: 785582302}
-  - component: {fileID: 785582303}
+  - component: {fileID: 785582304}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -9435,14 +9435,21 @@ CircleCollider2D:
   m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
   m_Radius: 0.5
---- !u!81 &785582303
-AudioListener:
+--- !u!114 &785582304
+MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 785582296}
   m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dbded49de7ae9724ba056251bdb1550d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SFXPlayer
+  audioSource: {fileID: 0}
+  minPitch: 0.8
+  maxPitch: 1.2
 --- !u!1 &818843154
 GameObject:
   m_ObjectHideFlags: 0
@@ -64195,6 +64202,7 @@ GameObject:
   - component: {fileID: 1875013565}
   - component: {fileID: 1875013564}
   - component: {fileID: 1875013563}
+  - component: {fileID: 1875013567}
   m_Layer: 0
   m_Name: Pixel Perfect Camera
   m_TagString: MainCamera
@@ -64336,6 +64344,14 @@ Transform:
   m_Children: []
   m_Father: {fileID: 785582300}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!81 &1875013567
+AudioListener:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1875013562}
+  m_Enabled: 1
 --- !u!1 &1937549025
 GameObject:
   m_ObjectHideFlags: 0
