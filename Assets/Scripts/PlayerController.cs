@@ -126,4 +126,16 @@ public class PlayerController : MonoBehaviour
     {
         lastCheckpoint = checkpoint;
     }
+    
+    public void FreezePlayer()
+    {
+        moveAction.Disable();
+        shootAction.Disable();
+    }
+
+    public void UnFreezePlayer()
+    {
+        moveAction.Enable();
+        shootAction.Enable();
+    }
 }
