@@ -18,10 +18,10 @@ public class GroundCheck : MonoBehaviour
     
     private void OnTriggerStay2D(Collider2D other)
     {
-        Debug.Log("ontrigenter");
+        
         if (other.tag == "Ground")
         {
-            Debug.Log("grounded");
+            
             isGrounded = true;
             //jumped = false;
         }
@@ -29,10 +29,10 @@ public class GroundCheck : MonoBehaviour
 
     private void OnTriggerExit2D(Collider2D other)
     {
-        Debug.Log("ontrigexit");
+        
         if (other.tag == "Ground")
         {
-            Debug.Log("ungrounded");
+            
             isGrounded = false;
         }
     }
