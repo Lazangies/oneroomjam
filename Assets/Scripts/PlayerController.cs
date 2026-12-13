@@ -135,7 +135,11 @@ public class PlayerController : MonoBehaviour
 
     public void UnFreezePlayer()
     {
-        moveAction.Enable();
-        shootAction.Enable();
+        if (!isDead)
+        {
+            moveAction.Enable();
+            shootAction.Enable();
+        }
+        
     }
 }
