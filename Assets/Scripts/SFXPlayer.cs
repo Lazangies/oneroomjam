@@ -14,9 +14,7 @@ public class SFXPlayer : MonoBehaviour
 
     public void PlaySound(AudioClip clip)
     {
-        Debug.Log(clip.name);
         audioSource.pitch = Random.Range(0.8f, 1.2f);
-        Debug.Log(audioSource.pitch);
         audioSource.PlayOneShot(clip);
     }
 }

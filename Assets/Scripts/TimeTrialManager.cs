@@ -3,6 +3,7 @@ using Unity.VisualScripting;
 using UnityEngine;
 using System.Collections;
 using TMPro;
+using UnityEngine.InputSystem;
 
 public class TimeTrialManager : MonoBehaviour
 {
@@ -19,11 +20,14 @@ public class TimeTrialManager : MonoBehaviour
     private TMP_Text previousTimeText;
     private TMP_Text bestTimeText;
     private GameObject countdown;
+    private GameObject resetPrompt;
+    private InputAction resetAction;
     public bool running;
     public float currentTime;
     public float previousTime;
     public float bestTime = 0f;
     public bool racePromptUp;
+    public bool countdownActive;
     
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -41,6 +45,10 @@ public class TimeTrialManager : MonoBehaviour
         countdown = GameObject.Find("Countdown");
         racePrompt = GameObject.Find("RacePrompt");
         raceTimes = GameObject.Find("RaceTimes");
+        resetPrompt = GameObject.Find("ResetPrompt");
+        resetAction = InputSystem.actions.FindAction("Reset");
+        resetAction.Disable();
+        resetPrompt.SetActive(false);
         timer.SetActive(false);
         racePrompt.SetActive(false);
         countdown.SetActive(false);
@@ -55,6 +63,14 @@ public class TimeTrialManager : MonoBehaviour
             currentTime += Time.deltaTime;
             
             timerText.text = TimeSpan.FromSeconds(currentTime).ToString(@"mm\:ss\:fff");
+        }
+
+        if (resetAction.triggered)
+        {
+            resetAction.Disable();
+            resetPrompt.SetActive(false);
+            running = false;
+            StartCountdown();
         }
     }
 
@@ -78,6 +94,7 @@ public class TimeTrialManager : MonoBehaviour
             racePromptUp = false;
             raceTimes.SetActive(false);
             timer.SetActive(false);
+            playerController.shootAction.Enable();
         }
     }
 
@@ -88,10 +105,12 @@ public class TimeTrialManager : MonoBehaviour
 
     private IEnumerator Countdown()
     {
-        
+        countdownActive = true;
+        currentTime = 0f;
         racePrompt.SetActive(false);
         countdown.SetActive(true);
         timer.SetActive(true);
+        timerText.text = TimeSpan.FromSeconds(currentTime).ToString(@"mm\:ss\:fff");
         player.transform.position = startPoint.position;
         playerController.FreezePlayer();
         playerRB.gravityScale = 0;
@@ -105,16 +124,21 @@ public class TimeTrialManager : MonoBehaviour
     
     private void StartRace()
     {
+        resetAction.Enable();
+        resetPrompt.SetActive(true);
         playerController.UnFreezePlayer();
         playerRB.gravityScale = 1;
         running = true;
         countdown.SetActive(false);
+        countdownActive = false;
     }
 
     public void StopRace()
     {
         if (running)
         {
+            resetAction.Disable();
+            resetPrompt.SetActive(false);
             startCollider.enabled = true;
             running = false;
             previousTime = currentTime;
@@ -132,8 +156,8 @@ public class TimeTrialManager : MonoBehaviour
 
     private void ResetTime()
     {
-        currentTime = 0f;
-        if (!racePromptUp)
+        
+        if (!racePromptUp && !running && !countdownActive)
         {
             timer.SetActive(false);
             raceTimes.SetActive(false);
