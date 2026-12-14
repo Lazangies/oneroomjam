@@ -5,9 +5,9 @@ using UnityEngine.InputSystem;
 public class PlayerController : MonoBehaviour
 {
     private Rigidbody2D rb;
-    private InputAction moveAction;
+    public InputAction moveAction;
     //private InputAction jumpAction;
-    private InputAction shootAction;
+    public InputAction shootAction;
     private SFXPlayer SFXPlayer;
     [SerializeField] private GroundCheck groundCheck;
     [SerializeField] private GameObject walkSprite;
