@@ -106,12 +106,16 @@ public class PlayerController : MonoBehaviour
 
     public void KillPlayer()
     {
-        isDead = true;
-        shootAction.Disable();
-        moveAction.Disable();
-        SFXPlayer.PlaySound(deathSound);
-        spriteHolder.transform.localScale = new Vector3(spriteHolder.transform.localScale.x, -1, 1);
-        Invoke(nameof(Respawn), 2f);
+        if (!isDead)
+        {
+            isDead = true;
+            shootAction.Disable();
+            moveAction.Disable();
+            SFXPlayer.PlaySound(deathSound);
+            spriteHolder.transform.localScale = new Vector3(spriteHolder.transform.localScale.x, -1, 1);
+            Invoke(nameof(Respawn), 2f);
+        }
+        
     }
     
     void Respawn()
