@@ -10054,8 +10054,10 @@ GameObject:
   - component: {fileID: 785582299}
   - component: {fileID: 785582297}
   - component: {fileID: 785582301}
+  - component: {fileID: 785582306}
   - component: {fileID: 785582302}
   - component: {fileID: 785582304}
+  - component: {fileID: 785582305}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -10188,6 +10190,7 @@ MonoBehaviour:
   isDead: 0
   shootPoint: {fileID: 402486023}
   bulletPrefab: {fileID: 8384254311963011395, guid: fcb2cc2dc7ceb6c429510eae314ca10c, type: 3}
+  deathSound: {fileID: 8300000, guid: f3454743f3408ee46a952384daf546ab, type: 3}
   jumpForce: 5
   moveForce: 50
   maxSpeed: 20
@@ -10243,6 +10246,118 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SFXPlayer
   audioSource: {fileID: 0}
+  minPitch: 0.8
+  maxPitch: 1.2
+--- !u!82 &785582305
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 785582296}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 0}
+  m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 0}
+  m_PlayOnAwake: 1
+  m_Volume: 1
+  m_Pitch: 1
+  Loop: 0
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 1
+  MinDistance: 1
+  MaxDistance: 500
+  Pan2D: 0
+  rolloffMode: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+--- !u!114 &785582306
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 785582296}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dbded49de7ae9724ba056251bdb1550d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SFXPlayer
+  audioSource: {fileID: 785582305}
   minPitch: 0.8
   maxPitch: 1.2
 --- !u!1 &818843154
@@ -68566,7 +68681,7 @@ Tilemap:
       m_AnimatedSprites:
       - {fileID: -279935613, guid: 064e669307c63384c85dc30f7bfc0603, type: 3}
       - {fileID: -1005023536, guid: 064e669307c63384c85dc30f7bfc0603, type: 3}
-      m_AnimationSpeed: 7.0000005
+      m_AnimationSpeed: 7
       m_AnimationTimeOffset: 0
       m_Flags: 0
   - first: {x: -62, y: -2, z: 0}
@@ -68584,7 +68699,7 @@ Tilemap:
       m_AnimatedSprites:
       - {fileID: -233243105, guid: 064e669307c63384c85dc30f7bfc0603, type: 3}
       - {fileID: 295416417, guid: 064e669307c63384c85dc30f7bfc0603, type: 3}
-      m_AnimationSpeed: 7
+      m_AnimationSpeed: 7.0000005
       m_AnimationTimeOffset: 0
       m_Flags: 0
   - first: {x: -68, y: -1, z: 0}
@@ -68764,7 +68879,7 @@ Tilemap:
       m_AnimatedSprites:
       - {fileID: -233243105, guid: 064e669307c63384c85dc30f7bfc0603, type: 3}
       - {fileID: 295416417, guid: 064e669307c63384c85dc30f7bfc0603, type: 3}
-      m_AnimationSpeed: 7.0000005
+      m_AnimationSpeed: 7
       m_AnimationTimeOffset: 0
       m_Flags: 0
   - first: {x: -62, y: 2, z: 0}
@@ -68809,7 +68924,7 @@ Tilemap:
       m_AnimatedSprites:
       - {fileID: -233243105, guid: 064e669307c63384c85dc30f7bfc0603, type: 3}
       - {fileID: 295416417, guid: 064e669307c63384c85dc30f7bfc0603, type: 3}
-      m_AnimationSpeed: 7
+      m_AnimationSpeed: 7.0000005
       m_AnimationTimeOffset: 0
       m_Flags: 0
   - first: {x: -72, y: 3, z: 0}
@@ -68845,7 +68960,7 @@ Tilemap:
       m_AnimatedSprites:
       - {fileID: 1629291920, guid: 064e669307c63384c85dc30f7bfc0603, type: 3}
       - {fileID: 250602421, guid: 064e669307c63384c85dc30f7bfc0603, type: 3}
-      m_AnimationSpeed: 7
+      m_AnimationSpeed: 7.0000005
       m_AnimationTimeOffset: 0
       m_Flags: 0
   - first: {x: -68, y: 3, z: 0}
@@ -68854,7 +68969,7 @@ Tilemap:
       m_AnimatedSprites:
       - {fileID: -579012602, guid: 064e669307c63384c85dc30f7bfc0603, type: 3}
       - {fileID: -2136066982, guid: 064e669307c63384c85dc30f7bfc0603, type: 3}
-      m_AnimationSpeed: 7
+      m_AnimationSpeed: 7.0000005
       m_AnimationTimeOffset: 0
       m_Flags: 0
   - first: {x: -62, y: 3, z: 0}
@@ -68881,7 +68996,7 @@ Tilemap:
       m_AnimatedSprites:
       - {fileID: -233243105, guid: 064e669307c63384c85dc30f7bfc0603, type: 3}
       - {fileID: 295416417, guid: 064e669307c63384c85dc30f7bfc0603, type: 3}
-      m_AnimationSpeed: 7
+      m_AnimationSpeed: 7.0000005
       m_AnimationTimeOffset: 0
       m_Flags: 0
   - first: {x: -76, y: 4, z: 0}
@@ -68935,7 +69050,7 @@ Tilemap:
       m_AnimatedSprites:
       - {fileID: 1044975639, guid: 064e669307c63384c85dc30f7bfc0603, type: 3}
       - {fileID: 1628930871, guid: 064e669307c63384c85dc30f7bfc0603, type: 3}
-      m_AnimationSpeed: 7.0000005
+      m_AnimationSpeed: 7
       m_AnimationTimeOffset: 0
       m_Flags: 0
   - first: {x: -53, y: 4, z: 0}
@@ -68971,7 +69086,7 @@ Tilemap:
       m_AnimatedSprites:
       - {fileID: -933625340, guid: 064e669307c63384c85dc30f7bfc0603, type: 3}
       - {fileID: 323892840, guid: 064e669307c63384c85dc30f7bfc0603, type: 3}
-      m_AnimationSpeed: 7
+      m_AnimationSpeed: 7.0000005
       m_AnimationTimeOffset: 0
       m_Flags: 0
   - first: {x: -72, y: 5, z: 0}
@@ -69016,7 +69131,7 @@ Tilemap:
       m_AnimatedSprites:
       - {fileID: 1044975639, guid: 064e669307c63384c85dc30f7bfc0603, type: 3}
       - {fileID: 1628930871, guid: 064e669307c63384c85dc30f7bfc0603, type: 3}
-      m_AnimationSpeed: 7.0000005
+      m_AnimationSpeed: 7
       m_AnimationTimeOffset: 0
       m_Flags: 0
   - first: {x: -62, y: 5, z: 0}
@@ -69043,7 +69158,7 @@ Tilemap:
       m_AnimatedSprites:
       - {fileID: -233243105, guid: 064e669307c63384c85dc30f7bfc0603, type: 3}
       - {fileID: 295416417, guid: 064e669307c63384c85dc30f7bfc0603, type: 3}
-      m_AnimationSpeed: 7.0000005
+      m_AnimationSpeed: 7
       m_AnimationTimeOffset: 0
       m_Flags: 0
   - first: {x: -76, y: 6, z: 0}
@@ -69115,7 +69230,7 @@ Tilemap:
       m_AnimatedSprites:
       - {fileID: -233243105, guid: 064e669307c63384c85dc30f7bfc0603, type: 3}
       - {fileID: 295416417, guid: 064e669307c63384c85dc30f7bfc0603, type: 3}
-      m_AnimationSpeed: 7
+      m_AnimationSpeed: 7.0000005
       m_AnimationTimeOffset: 0
       m_Flags: 0
   - first: {x: -62, y: 7, z: 0}
@@ -69187,7 +69302,7 @@ Tilemap:
       m_AnimatedSprites:
       - {fileID: -233243105, guid: 064e669307c63384c85dc30f7bfc0603, type: 3}
       - {fileID: 295416417, guid: 064e669307c63384c85dc30f7bfc0603, type: 3}
-      m_AnimationSpeed: 7.0000005
+      m_AnimationSpeed: 7
       m_AnimationTimeOffset: 0
       m_Flags: 0
   - first: {x: -79, y: 9, z: 0}
@@ -69313,7 +69428,7 @@ Tilemap:
       m_AnimatedSprites:
       - {fileID: -233243105, guid: 064e669307c63384c85dc30f7bfc0603, type: 3}
       - {fileID: 295416417, guid: 064e669307c63384c85dc30f7bfc0603, type: 3}
-      m_AnimationSpeed: 7
+      m_AnimationSpeed: 7.0000005
       m_AnimationTimeOffset: 0
       m_Flags: 0
   - first: {x: -76, y: 10, z: 0}
@@ -69340,7 +69455,7 @@ Tilemap:
       m_AnimatedSprites:
       - {fileID: -544213636, guid: 064e669307c63384c85dc30f7bfc0603, type: 3}
       - {fileID: 828683020, guid: 064e669307c63384c85dc30f7bfc0603, type: 3}
-      m_AnimationSpeed: 7
+      m_AnimationSpeed: 7.0000005
       m_AnimationTimeOffset: 0
       m_Flags: 0
   - first: {x: -56, y: 10, z: 0}
@@ -69466,7 +69581,7 @@ Tilemap:
       m_AnimatedSprites:
       - {fileID: 1629291920, guid: 064e669307c63384c85dc30f7bfc0603, type: 3}
       - {fileID: 250602421, guid: 064e669307c63384c85dc30f7bfc0603, type: 3}
-      m_AnimationSpeed: 7
+      m_AnimationSpeed: 7.0000005
       m_AnimationTimeOffset: 0
       m_Flags: 0
   - first: {x: -70, y: 12, z: 0}
@@ -69601,7 +69716,7 @@ Tilemap:
       m_AnimatedSprites:
       - {fileID: 1060718795, guid: 064e669307c63384c85dc30f7bfc0603, type: 3}
       - {fileID: 1129278627, guid: 064e669307c63384c85dc30f7bfc0603, type: 3}
-      m_AnimationSpeed: 7
+      m_AnimationSpeed: 7.0000005
       m_AnimationTimeOffset: 0
       m_Flags: 0
   - first: {x: -78, y: 15, z: 0}
@@ -69709,7 +69824,7 @@ Tilemap:
       m_AnimatedSprites:
       - {fileID: 1629291920, guid: 064e669307c63384c85dc30f7bfc0603, type: 3}
       - {fileID: 250602421, guid: 064e669307c63384c85dc30f7bfc0603, type: 3}
-      m_AnimationSpeed: 7.0000005
+      m_AnimationSpeed: 7
       m_AnimationTimeOffset: 0
       m_Flags: 0
   - first: {x: -66, y: 15, z: 0}
@@ -69754,7 +69869,7 @@ Tilemap:
       m_AnimatedSprites:
       - {fileID: 1629291920, guid: 064e669307c63384c85dc30f7bfc0603, type: 3}
       - {fileID: 250602421, guid: 064e669307c63384c85dc30f7bfc0603, type: 3}
-      m_AnimationSpeed: 7.0000005
+      m_AnimationSpeed: 7
       m_AnimationTimeOffset: 0
       m_Flags: 0
   - first: {x: -61, y: 15, z: 0}

@@ -8,6 +8,7 @@ public class PlayerController : MonoBehaviour
     private InputAction moveAction;
     //private InputAction jumpAction;
     private InputAction shootAction;
+    private SFXPlayer SFXPlayer;
     [SerializeField] private GroundCheck groundCheck;
     [SerializeField] private GameObject walkSprite;
     [SerializeField] private GameObject flySprite;
@@ -21,6 +22,7 @@ public class PlayerController : MonoBehaviour
 
     public Transform shootPoint;
     [SerializeField] GameObject bulletPrefab;
+    [SerializeField] private AudioClip deathSound;
     
     public float jumpForce = 5f;
     public float moveForce = 50f;
@@ -38,6 +40,7 @@ public class PlayerController : MonoBehaviour
         moveAction = InputSystem.actions.FindAction("Move");
         //jumpAction = InputSystem.actions.FindAction("Jump");
         shootAction = InputSystem.actions.FindAction("Attack");
+        SFXPlayer = GetComponent<SFXPlayer>();
     }
 
     // Update is called once per frame
@@ -106,6 +109,7 @@ public class PlayerController : MonoBehaviour
         isDead = true;
         shootAction.Disable();
         moveAction.Disable();
+        SFXPlayer.PlaySound(deathSound);
         spriteHolder.transform.localScale = new Vector3(spriteHolder.transform.localScale.x, -1, 1);
         Invoke(nameof(Respawn), 2f);
     }
