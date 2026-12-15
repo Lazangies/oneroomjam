@@ -1,6 +1,7 @@
 using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.Serialization;
 
 public class PlayerController : MonoBehaviour
 {
@@ -26,7 +27,7 @@ public class PlayerController : MonoBehaviour
     
     public float jumpForce = 5f;
     public float moveForce = 50f;
-    public float maxSpeed = 20f;
+    public float currentMaxSpeed = 20f;
     public float groundedMaxSpeed = 5f;
     public float airMaxSpeed = 20f;
     
@@ -60,7 +61,7 @@ public class PlayerController : MonoBehaviour
     {
         moveValue = moveAction.ReadValue<Vector2>();
         rb.AddForce(moveValue * moveForce);
-        rb.linearVelocity = Vector3.ClampMagnitude(rb.linearVelocity, maxSpeed);
+        rb.linearVelocity = Vector3.ClampMagnitude(rb.linearVelocity, currentMaxSpeed);
         
         // if(jumpAction.IsPressed() & isGrounded & !jumped)
         // {
@@ -83,13 +84,13 @@ public class PlayerController : MonoBehaviour
     {
         if (isGrounded)
         {
-            maxSpeed = groundedMaxSpeed;
+            currentMaxSpeed = groundedMaxSpeed;
             flySprite.SetActive(false);
             walkSprite.SetActive(true);
         }
         else
         {
-            maxSpeed = airMaxSpeed;
+            currentMaxSpeed = airMaxSpeed;
             walkSprite.SetActive(false);
             flySprite.SetActive(true);
         }
